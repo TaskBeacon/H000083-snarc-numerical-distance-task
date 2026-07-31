@@ -1,0 +1,22 @@
+id: H000083
+slug: snarc-numerical-distance-task
+title: SNARC and Numerical Distance Task
+acquisition: behavior
+variant: html
+cognitive_domain:
+  - numerical-cognition
+  - spatial-numerical-association
+  - magnitude-comparison
+maturity: draft
+version:
+  release_tag: v0.1.0
+contracts:
+  taps: v0.2.0
+runtime:
+  profile: web
+evidence:
+  - https://doi.org/10.1037/0096-3445.122.3.371
+  - https://doi.org/10.1006/nimg.2001.0913
+  - https://doi.org/10.3758/BF03194909
+maintainer:
+  - TaskBeacon

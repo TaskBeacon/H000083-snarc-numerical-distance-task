@@ -1,0 +1,174 @@
+subinfo_fields:
+  - name: subject_id
+    type: int
+    constraints: {min: 101, max: 999, digits: 3}
+subinfo_mapping:
+  subject_id: 被试编号（3 位数字）
+  Participant Information: 被试信息
+  registration_failed: 登记失败
+  registration_successful: 登记成功
+  invalid_input: "{field} 输入无效"
+window:
+  size: [1280, 800]
+  units: deg
+  screen: 0
+  bg_color: black
+  fullscreen: false
+  monitor_width_cm: 35.5
+  monitor_distance_cm: 57
+task:
+  task_name: SNARC and Numerical Distance Task
+  save_path: ./outputs/web
+  language: Chinese
+  voice_enabled: false
+  total_blocks: 4
+  total_trials: 484
+  trial_per_block: 121
+  conditions: [parity_even_left, parity_odd_left, magnitude_smaller_left, magnitude_larger_left]
+  condition_weights: null
+  key_list: [f, j, space]
+  seed_mode: same_across_sub
+  delta: 0.0
+  plan_seed: 83083
+  reference_number: 65
+  parity_practice_trials: 12
+  parity_experimental_trials: 90
+  magnitude_practice_trials: 20
+  magnitude_experimental_trials: 120
+  phase_order: [instruction, block_instruction, parity_frame, parity_target, magnitude_attention, magnitude_delay, magnitude_target, magnitude_post_target_response, magnitude_post_target_hold, iti, block_break, good_bye]
+timing:
+  parity_frame_duration: 0.300
+  parity_response_window: 1.300
+  parity_iti_duration: 1.500
+  magnitude_attention_duration: 0.200
+  magnitude_delay_duration: 1.800
+  magnitude_target_duration: 0.200
+  magnitude_response_window: 1.500
+  magnitude_iti_duration: 1.500
+stimuli:
+  instruction:
+    type: text
+    font: "SimHei, Microsoft YaHei, sans-serif"
+    text: |
+      本任务包含两部分：数字奇偶判断和数字大小比较。
+
+      每个区块都使用左手 F 键和右手 J 键作答。
+      屏幕会在区块开始前说明当前按键规则；规则会在后续区块中互换。
+
+      请在保证准确的同时尽快作答。
+      按空格键继续。
+    color: white
+    height: 0.78
+    wrapWidth: 900
+    pos: [0, 0]
+  block_instruction:
+    type: text
+    font: "SimHei, Microsoft YaHei, sans-serif"
+    text: |
+      区块 {block_number} / {total_blocks}：{judgment_name}
+
+      左手 F 键 = {left_rule}
+      右手 J 键 = {right_rule}
+
+      本区块先有 {practice_trials} 次熟悉试次，随后有 {experimental_trials} 次正式试次。
+      请记住当前规则，尽快且准确地作答。
+
+      按空格键开始。
+    color: white
+    height: 0.76
+    wrapWidth: 900
+    pos: [0, 0]
+  parity_frame:
+    type: rect
+    width: 3.2
+    height: 2.2
+    fillColor: black
+    lineColor: white
+    lineWidth: 2
+    pos: [0, 0]
+  parity_digit:
+    type: text
+    font: "SimHei, Microsoft YaHei, sans-serif"
+    text: "0"
+    color: white
+    height: 1.30
+    pos: [0, 0]
+  attention_rect:
+    type: rect
+    width: 1.6
+    height: 1.0
+    fillColor: white
+    lineColor: white
+    lineWidth: 1
+    pos: [0, 0]
+  magnitude_number:
+    type: text
+    font: "SimHei, Microsoft YaHei, sans-serif"
+    text: "65"
+    color: white
+    height: 1.35
+    pos: [0, 0]
+  blank:
+    type: text
+    font: "SimHei, Microsoft YaHei, sans-serif"
+    text: ""
+    color: white
+    height: 0.5
+    pos: [0, 0]
+  block_break:
+    type: text
+    font: "SimHei, Microsoft YaHei, sans-serif"
+    text: |
+      区块 {block_number} / {total_blocks} 完成
+
+      正式试次正确率：{accuracy}
+      正确反应平均用时：{mean_rt}
+      漏答次数：{omissions}
+
+      可以稍作休息。按空格键继续。
+    color: white
+    height: 0.76
+    wrapWidth: 850
+    pos: [0, 0]
+  good_bye:
+    type: text
+    font: "SimHei, Microsoft YaHei, sans-serif"
+    text: |
+      任务完成
+
+      奇偶判断正确率：{parity_accuracy}
+      奇偶判断平均用时：{parity_rt}
+      大小比较正确率：{magnitude_accuracy}
+      大小比较平均用时：{magnitude_rt}
+
+      按空格键退出。
+    color: white
+    height: 0.76
+    wrapWidth: 850
+    pos: [0, 0]
+triggers:
+  map:
+    experiment_start: 1
+    block_start: 10
+    parity_frame: 20
+    parity_even_small: 21
+    parity_odd_small: 22
+    parity_even_large: 23
+    parity_odd_large: 24
+    left_response: 40
+    right_response: 41
+    parity_timeout: 42
+    magnitude_attention: 50
+    magnitude_close_smaller: 60
+    magnitude_close_larger: 61
+    magnitude_medium_smaller: 62
+    magnitude_medium_larger: 63
+    magnitude_far_smaller: 64
+    magnitude_far_larger: 65
+    magnitude_timeout: 68
+    iti: 70
+    block_end: 90
+    experiment_end: 99
+  driver: {type: browser_event}
+  policy: {strict: false}
+  timing: {post_delay_s: 0.001}
