@@ -72,7 +72,7 @@ function waitScreen(
     stim_id: stimId
   });
   unit.waitAndContinue({ keys: ["space"] });
-  return trial.build();
+  return trial.excludeFromReduced().build();
 }
 
 function signalStage(
@@ -99,7 +99,7 @@ function signalStage(
     stim_id: "blank"
   });
   unit.show({ duration: 0.001, onset_trigger: trigger });
-  return trial.build();
+  return trial.excludeFromReduced().build();
 }
 
 function mappingLabels(spec: BlockSpec) {
@@ -121,7 +121,7 @@ function formatRt(value: number | null) {
   return value == null ? "--" : `${Math.round(value * 1000)} ms`;
 }
 
-function buildTrials(settings: Settings, stimBank: StimBank) {
+export function buildTrials(settings: Settings, stimBank: StimBank) {
   reset_trial_counter();
   const triggers = triggerMap(settings);
   const seed = Number(settings.plan_seed);

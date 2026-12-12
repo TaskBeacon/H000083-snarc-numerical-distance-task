@@ -18,7 +18,7 @@ window:
   monitor_distance_cm: 57
 task:
   task_name: SNARC and Numerical Distance Task
-  save_path: ./outputs/web
+  save_path: ./outputs/human
   language: Chinese
   voice_enabled: false
   total_blocks: 4
@@ -48,7 +48,7 @@ timing:
 stimuli:
   instruction:
     type: text
-    font: "SimHei, Microsoft YaHei, sans-serif"
+    font: SimHei
     text: |
       本任务包含两部分：数字奇偶判断和数字大小比较。
 
@@ -59,11 +59,11 @@ stimuli:
       按空格键继续。
     color: white
     height: 0.78
-    wrapWidth: 900
+    wrapWidth: 24
     pos: [0, 0]
   block_instruction:
     type: text
-    font: "SimHei, Microsoft YaHei, sans-serif"
+    font: SimHei
     text: |
       区块 {block_number} / {total_blocks}：{judgment_name}
 
@@ -76,7 +76,7 @@ stimuli:
       按空格键开始。
     color: white
     height: 0.76
-    wrapWidth: 900
+    wrapWidth: 25
     pos: [0, 0]
   parity_frame:
     type: rect
@@ -88,7 +88,7 @@ stimuli:
     pos: [0, 0]
   parity_digit:
     type: text
-    font: "SimHei, Microsoft YaHei, sans-serif"
+    font: SimHei
     text: "0"
     color: white
     height: 1.30
@@ -103,21 +103,21 @@ stimuli:
     pos: [0, 0]
   magnitude_number:
     type: text
-    font: "SimHei, Microsoft YaHei, sans-serif"
+    font: SimHei
     text: "65"
     color: white
     height: 1.35
     pos: [0, 0]
   blank:
     type: text
-    font: "SimHei, Microsoft YaHei, sans-serif"
+    font: SimHei
     text: ""
     color: white
     height: 0.5
     pos: [0, 0]
   block_break:
     type: text
-    font: "SimHei, Microsoft YaHei, sans-serif"
+    font: SimHei
     text: |
       区块 {block_number} / {total_blocks} 完成
 
@@ -128,11 +128,11 @@ stimuli:
       可以稍作休息。按空格键继续。
     color: white
     height: 0.76
-    wrapWidth: 850
+    wrapWidth: 24
     pos: [0, 0]
   good_bye:
     type: text
-    font: "SimHei, Microsoft YaHei, sans-serif"
+    font: SimHei
     text: |
       任务完成
 
@@ -144,7 +144,7 @@ stimuli:
       按空格键退出。
     color: white
     height: 0.76
-    wrapWidth: 850
+    wrapWidth: 24
     pos: [0, 0]
 triggers:
   map:
@@ -169,6 +169,6 @@ triggers:
     iti: 70
     block_end: 90
     experiment_end: 99
-  driver: {type: browser_event}
+  driver: {type: mock, print_codes: true}
   policy: {strict: false}
   timing: {post_delay_s: 0.001}

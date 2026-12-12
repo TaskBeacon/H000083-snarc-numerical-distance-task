@@ -34,7 +34,8 @@ export function runTrial(
 ) {
   const { settings, stimBank, block_id, block_idx } = options;
   const triggers = triggerMap(settings);
-  const factors = { ...plan, block_idx };
+  const factors = { ...plan, block_idx, phase: plan.judgment, subject_id: settings.subject_id,
+    run_mode: settings.preview_mode === "demo" ? "demo" : "human" };
   for (const [key, value] of Object.entries(factors)) trial.setTrialState(key, value);
 
   const context = (
@@ -68,7 +69,7 @@ export function runTrial(
     const frameDuration = Number(settings.parity_frame_duration);
     const frame = trial.unit("parity_frame").addStim(stimBank.get("parity_frame"));
     context(frame, "parity_frame", frameDuration, [], "empty_parity_frame");
-    frame.show({ duration: frameDuration, onset_trigger: triggers.parity_frame });
+    frame.show({ duration: frameDuration, onset_trigger: triggers.parity_frame }).to_dict();
 
     const targetDuration = Number(settings.parity_response_window);
     const target = trial.unit("parity_target").addStim(
@@ -90,7 +91,7 @@ export function runTrial(
       response_trigger: responseTriggers,
       timeout_trigger: triggers.parity_timeout,
       terminate_on_response: false
-    });
+    }).to_dict();
   } else {
     const attentionDuration = Number(settings.magnitude_attention_duration);
     const attention = trial.unit("magnitude_attention").addStim(stimBank.get("attention_rect"));
@@ -101,12 +102,12 @@ export function runTrial(
       [],
       "white_attention_rectangle"
     );
-    attention.show({ duration: attentionDuration, onset_trigger: triggers.magnitude_attention });
+    attention.show({ duration: attentionDuration, onset_trigger: triggers.magnitude_attention }).to_dict();
 
     const delayDuration = Number(settings.magnitude_delay_duration);
     const delay = trial.unit("magnitude_delay").addStim(stimBank.get("blank"));
     context(delay, "magnitude_delay", delayDuration, [], "blank");
-    delay.show({ duration: delayDuration });
+    delay.show({ duration: delayDuration }).to_dict();
 
     const targetDuration = Number(settings.magnitude_target_duration);
     const target = trial.unit("magnitude_target").addStim(
@@ -126,7 +127,7 @@ export function runTrial(
       onset_trigger: triggers[`magnitude_${plan.distance_bin}_${plan.magnitude_side}`],
       response_trigger: responseTriggers,
       terminate_on_response: false
-    });
+    }).to_dict();
 
     const remaining = Number(settings.magnitude_response_window) - targetDuration;
     const post = trial
@@ -147,14 +148,14 @@ export function runTrial(
       response_trigger: responseTriggers,
       timeout_trigger: triggers.magnitude_timeout,
       terminate_on_response: false
-    });
+    }).to_dict();
 
     const hold = trial
       .unit("magnitude_post_target_hold")
       .addStim(stimBank.get("blank"))
       .when((snapshot) => responseOf(snapshot, "magnitude_target") !== null);
     context(hold, "magnitude_post_target_hold", remaining, [], "blank_hold");
-    hold.show({ duration: remaining });
+    hold.show({ duration: remaining }).to_dict();
   }
 
   const itiDuration = Number(
@@ -164,7 +165,7 @@ export function runTrial(
   );
   const iti = trial.unit("iti").addStim(stimBank.get("blank"));
   context(iti, "iti", itiDuration, [], "blank");
-  iti.show({ duration: itiDuration, onset_trigger: triggers.iti });
+  iti.show({ duration: itiDuration, onset_trigger: triggers.iti }).to_dict();
 
   trial.finalize((snapshot, _runtime, helpers) => {
     const targetResponse = responseOf(snapshot, state.targetLabel);

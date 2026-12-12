@@ -39,3 +39,7 @@ Then open the task with `?task=H000083-snarc-numerical-distance-task`.
 The shared runner exports one reduced row per logical trial plus raw stage/event data. Primary fields include judgment, target number, mapping, practice status, distance and bin, response key and side, response time, correctness, and outcome.
 
 See [transfer_node.md](transfer_node.md) for the canonical-to-web alignment audit.
+
+## Audit notes
+
+Both runners use the same 32-bit FNV-1a plan seed and Python shuffle. Retain task version when pooling earlier runs. The schedule contains 64 practice and 420 scored trials. A magnitude key after target offset uses the 200 ms presentation plus the blank-window RT. Use the trial outcome for timeouts.

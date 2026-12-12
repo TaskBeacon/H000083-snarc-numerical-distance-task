@@ -1,3 +1,4 @@
+import { PythonRandom } from "psyflow-web";
 import type { ReducedTrialRow } from "psyflow-web";
 
 export type Judgment = "parity" | "magnitude";
@@ -50,25 +51,6 @@ function stableSeed(baseSeed: number, ...parts: Array<string | number>) {
   return hash >>> 0;
 }
 
-function makeRandom(seed: number) {
-  let state = seed >>> 0;
-  return () => {
-    state = (state + 0x6d2b79f5) >>> 0;
-    let value = state;
-    value = Math.imul(value ^ (value >>> 15), value | 1);
-    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
-    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
-  };
-}
-
-function shuffle<T>(values: T[], random: () => number) {
-  for (let index = values.length - 1; index > 0; index -= 1) {
-    const swap = Math.floor(random() * (index + 1));
-    [values[index], values[swap]] = [values[swap], values[index]];
-  }
-  return values;
-}
-
 export function blockSpecs(seed: number): BlockSpec[] {
   const parity: ParityMapping[] = ["even_left", "odd_left"];
   const magnitude: MagnitudeMapping[] = ["smaller_left", "larger_left"];
@@ -82,15 +64,15 @@ export function blockSpecs(seed: number): BlockSpec[] {
   ];
 }
 
-function eulerianParityDigits(random: () => number) {
+function eulerianParityDigits(random: PythonRandom) {
   const adjacency = new Map<number, number[]>();
   for (const digit of PARITY_DIGITS) {
     adjacency.set(
       digit,
-      shuffle(PARITY_DIGITS.filter((other) => other !== digit), random)
+      random.shuffle(PARITY_DIGITS.filter((other) => other !== digit))
     );
   }
-  const start = PARITY_DIGITS[Math.floor(random() * PARITY_DIGITS.length)];
+  const start = PARITY_DIGITS[random.randBelow(PARITY_DIGITS.length)];
   const stack = [start];
   const circuit: number[] = [];
   while (stack.length > 0) {
@@ -106,10 +88,10 @@ function eulerianParityDigits(random: () => number) {
   return circuit.slice(0, -1);
 }
 
-function shortParityDigits(count: number, random: () => number) {
+function shortParityDigits(count: number, random: PythonRandom) {
   const digits: number[] = [];
   while (digits.length < count) {
-    const batch = shuffle([...PARITY_DIGITS], random);
+    const batch = random.shuffle([...PARITY_DIGITS]);
     for (const digit of batch) {
       if (digits.at(-1) === digit) continue;
       digits.push(digit);
@@ -133,7 +115,7 @@ export function generateParityPlans(options: {
   block_idx: number;
 }): TrialPlan[] {
   const { mapping, practice_trials, experimental_trials, seed, block_idx } = options;
-  const random = makeRandom(stableSeed(seed, "parity", mapping, block_idx));
+  const random = new PythonRandom(stableSeed(seed, "parity", mapping, block_idx));
   const practice = shortParityDigits(practice_trials, random);
   const experimental =
     experimental_trials === 90
@@ -161,9 +143,9 @@ export function generateParityPlans(options: {
   });
 }
 
-function balancedPoolDraw(pool: readonly number[], count: number, random: () => number) {
+function balancedPoolDraw(pool: readonly number[], count: number, random: PythonRandom) {
   const values: number[] = [];
-  while (values.length < count) values.push(...shuffle([...pool], random));
+  while (values.length < count) values.push(...random.shuffle([...pool]));
   return values.slice(0, count);
 }
 
@@ -175,7 +157,7 @@ function magnitudeKey(
   return side === left ? "f" : "j";
 }
 
-function magnitudeRecords(count: number, random: () => number) {
+function magnitudeRecords(count: number, random: PythonRandom) {
   if (count % 6 !== 0) throw new Error("Magnitude trial count must be divisible by 6");
   const perCell = count / 6;
   const records: Array<{
@@ -196,7 +178,7 @@ function magnitudeRecords(count: number, random: () => number) {
       }
     }
   }
-  return shuffle(records, random);
+  return random.shuffle(records);
 }
 
 export function generateMagnitudePlans(options: {
@@ -207,7 +189,7 @@ export function generateMagnitudePlans(options: {
   block_idx: number;
 }): TrialPlan[] {
   const { mapping, practice_trials, experimental_trials, seed, block_idx } = options;
-  const random = makeRandom(stableSeed(seed, "magnitude", mapping, block_idx));
+  const random = new PythonRandom(stableSeed(seed, "magnitude", mapping, block_idx));
   const roundedPractice = practice_trials % 6 === 0
     ? practice_trials
     : practice_trials + 6 - (practice_trials % 6);
